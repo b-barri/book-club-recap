@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📚 Book Club Recap Machine
 
-## Getting Started
+Transform your book club discussion notes into beautiful, shareable Gamma documents with AI-generated visuals, key quotes, and discussion highlights.
 
-First, run the development server:
+## Features
 
+- 🎨 Beautiful, bookish design with customizable vibes
+- 📖 5-8 card Gamma documents with structured sections
+- 🤖 AI-powered content organization and image generation
+- 🚀 One-click deployment to Vercel
+- 📱 Mobile-responsive interface
+- 🌙 Dark mode support
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 18+ installed
+- A Gamma account with API access (Pro, Ultra, Teams, or Business plan)
+- Gamma API key from [gamma.app/settings](https://gamma.app/settings)
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd book-club-recap
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Add your Gamma API key to `.env.local`:
+```env
+GAMMA_API_KEY=your_actual_api_key_here
+GAMMA_API_URL=https://api.gamma.app/api/v1/generate
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Run the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-To learn more about Next.js, take a look at the following resources:
+## Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Enter your book title and author
+2. Paste your discussion notes (themes, quotes, opinions, highlights)
+3. Optionally add club name, meeting date, and select a vibe
+4. Click "Generate Book Club Recap"
+5. Share the generated Gamma document link!
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+### Deploy to Vercel (Recommended)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/book-club-recap)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Click the deploy button above (or manually create a new project on Vercel)
+2. Connect your GitHub account
+3. Add your `GAMMA_API_KEY` as an environment variable in Vercel settings
+4. Deploy!
+
+### Manual Deployment
+
+```bash
+npm run build
+npm start
+```
+
+## Tech Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Styling**: Tailwind CSS
+- **API**: Gamma Generate API
+- **Deployment**: Vercel
+- **Code Review**: CodeRabbit AI
+
+## API Limits
+
+- 50 generations per hour (Gamma API limit)
+- ~15-24 credits per recap (5-8 cards @ 3 credits/card)
+- Requires Gamma Pro/Ultra/Teams/Business subscription
+
+## Project Structure
+
+```
+book-club-recap/
+├── app/
+│   ├── api/generate/     # API route for document generation
+│   ├── page.tsx          # Main UI form
+│   └── layout.tsx        # Root layout
+├── lib/
+│   ├── gamma.ts          # Gamma API client
+│   └── prompt-builder.ts # Book club prompt engineering
+├── .env.local            # Environment variables (gitignored)
+├── .env.example          # Example environment file
+└── .coderabbit.yaml      # CodeRabbit configuration
+```
+
+## Contributing
+
+Contributions welcome! This project uses CodeRabbit for AI-powered code reviews on all pull requests.
+
+## License
+
+MIT
+
+## Support
+
+For issues with:
+- **The app**: Open an issue on GitHub
+- **Gamma API**: Visit [developers.gamma.app](https://developers.gamma.app)

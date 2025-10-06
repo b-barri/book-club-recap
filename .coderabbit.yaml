@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "**/*.ts"
+      instructions: |
+        Focus on TypeScript best practices, type safety, and error handling.
+        Ensure proper async/await usage and API error handling.
+    - path: "**/*.tsx"
+      instructions: |
+        Review React components for:
+        - Accessibility (ARIA labels, semantic HTML)
+        - Performance (unnecessary re-renders, memoization)
+        - User experience (loading states, error messages)
+        - Responsive design patterns
+    - path: "app/api/**/*.ts"
+      instructions: |
+        Pay special attention to:
+        - Input validation and sanitization
+        - Error handling and proper HTTP status codes
+        - API security (rate limiting considerations, API key handling)
+        - Response formats and type safety
+    - path: "lib/**/*.ts"
+      instructions: |
+        Review for:
+        - Modular, reusable code
+        - Proper TypeScript interfaces and types
+        - Clear function documentation
+        - Edge case handling
+
+tools:
+  eslint:
+    enabled: true
+
+chat:
+  auto_reply: true
