@@ -11,6 +11,7 @@ export interface BookClubInput {
   clubName?: string;
   meetingDate?: string;
   vibe?: string; // e.g., "cozy", "academic", "fun", "thoughtful"
+  readingProgress?: number; // 0-100 percentage
 }
 
 /**
@@ -81,10 +82,12 @@ function buildPersonalReviewPrompt(input: BookClubInput): string {
     discussionNotes,
     meetingDate,
     vibe = 'cozy and bookish',
+    readingProgress = 0,
   } = input;
 
+  const progressStatus = readingProgress === 100 ? 'Finished Reading' : `Currently Reading (${readingProgress}% complete)`;
   const header = `# My Review: ${bookTitle}${author ? ` by ${author}` : ''}
-${meetingDate ? `Finished Reading: ${meetingDate}\n` : ''}
+${meetingDate ? `${progressStatus}: ${meetingDate}\n` : `${progressStatus}\n`}
 ---`;
 
   const sections = [

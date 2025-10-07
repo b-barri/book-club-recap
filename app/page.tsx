@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import ReadingProgress from '@/components/ReadingProgress';
 
 export default function Home() {
   const [formData, setFormData] = useState({
@@ -12,6 +13,7 @@ export default function Home() {
     meetingDate: '',
     vibe: 'cozy',
     imageStyle: 'watercolor', // Image style option
+    readingProgress: 0, // 0-100
   });
 
   const [loading, setLoading] = useState(false);
@@ -238,6 +240,14 @@ export default function Home() {
               </select>
             </div>
           </div>
+
+          {/* Reading Progress (Personal Mode Only) */}
+          {formData.mode === 'personal' && (
+            <ReadingProgress
+              initialProgress={formData.readingProgress}
+              onChange={(progress) => setFormData(prev => ({ ...prev, readingProgress: progress }))}
+            />
+          )}
 
           {/* Submit Button */}
           <button

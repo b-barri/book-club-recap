@@ -4,13 +4,7 @@
   "installCommand": "npm install",
   "framework": "nextjs",
   "env": {
-    "GAMMA_API_KEY": {
-      "description": "Your Gamma API key from https://gamma.app/settings",
-      "value": ""
-    },
-    "GAMMA_API_URL": {
-      "description": "Gamma API endpoint URL",
-      "value": "https://api.gamma.app/api/v1/generate"
-    }
+    "GAMMA_API_KEY": "",
+    "GAMMA_API_URL": "https://api.gamma.app/api/v1/generate"
   }
 }
